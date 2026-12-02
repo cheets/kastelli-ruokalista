@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -15,6 +17,9 @@ from .parser import Week, parse_week, week_is_published
 
 USER_AGENT = "kastelli-ruokalista/1.0 (+https://github.com/)"
 TIMEOUT = 30
+# The ISS site occasionally stalls; a couple of spaced-out retries ride it out.
+ATTEMPTS = 3
+RETRY_DELAY = 20
 
 # How much of the archive the published feeds carry. Two weeks of history keeps
 # Perhe.app's "previous week" arrow populated without bloating the files.
@@ -25,8 +30,19 @@ Fetcher = Callable[[str], str]
 
 def fetch(url: str) -> str:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-        return response.read().decode("utf-8", "replace")
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+                return response.read().decode("utf-8", "replace")
+        except (TimeoutError, urllib.error.URLError) as error:
+            if attempt == ATTEMPTS:
+                raise
+            print(
+                f"fetch {url} failed ({error}); retrying ({attempt}/{ATTEMPTS - 1})",
+                file=sys.stderr,
+            )
+            time.sleep(RETRY_DELAY * attempt)
+    raise AssertionError("unreachable")
 
 
 def monday_of(day: date) -> date:

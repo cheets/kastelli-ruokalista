@@ -44,8 +44,8 @@ jobs:
             git push
           fi
 
-      - name: Fail if the source page could not be parsed
+      - name: Fail if the scrape did not succeed
         if: steps.build.outcome == 'failure'
         run: |
-          echo "::error::Scrape reported warnings — the ISS page markup may have changed."
+          echo "::error::Scrape failed — check the build step log for a network error or a parse warning (ISS markup change)."
           exit 1

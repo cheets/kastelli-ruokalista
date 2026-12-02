@@ -3,7 +3,9 @@ import tempfile
 import unittest
 from datetime import date
 
-from kastelli_menu.build import build, feed_window, monday_of, scrape
+from unittest import mock
+
+from kastelli_menu.build import build, feed_window, fetch, monday_of, scrape
 from kastelli_menu.parser import Section
 
 FIXTURES = pathlib.Path(__file__).parent / "fixtures"
@@ -103,3 +105,26 @@ class BuildTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FetchRetryTest(unittest.TestCase):
+    def _response(self, body):
+        response = mock.MagicMock()
+        response.__enter__.return_value.read.return_value = body
+        return response
+
+    @mock.patch("kastelli_menu.build.time.sleep")
+    @mock.patch("kastelli_menu.build.urllib.request.urlopen")
+    def test_retries_a_timeout_then_succeeds(self, urlopen, sleep):
+        urlopen.side_effect = [TimeoutError("slow"), self._response(b"ok")]
+        self.assertEqual(fetch("https://example.test/"), "ok")
+        self.assertEqual(urlopen.call_count, 2)
+        sleep.assert_called_once()
+
+    @mock.patch("kastelli_menu.build.time.sleep")
+    @mock.patch("kastelli_menu.build.urllib.request.urlopen")
+    def test_gives_up_after_the_last_attempt(self, urlopen, sleep):
+        urlopen.side_effect = TimeoutError("slow")
+        with self.assertRaises(TimeoutError):
+            fetch("https://example.test/")
+        self.assertEqual(urlopen.call_count, 3)
