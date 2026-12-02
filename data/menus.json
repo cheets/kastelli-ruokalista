@@ -1,41 +1,7 @@
 {
-  "updated": "2026-11-30T14:41:16Z",
+  "updated": "2026-12-02T11:11:26Z",
   "source": "https://ravintolapalvelut.iss.fi/kastelli/",
   "days": {
-    "2026-10-01": [
-      {
-        "name": "Lounas",
-        "items": [
-          "Jauhelihalasagnette"
-        ]
-      },
-      {
-        "name": "Kasvislounas",
-        "items": [
-          "Kasvislasagnette"
-        ]
-      },
-      {
-        "name": "Lisäkkeet",
-        "items": [
-          "Jäävuori-kurkku-ananassalaatti"
-        ]
-      }
-    ],
-    "2026-10-02": [
-      {
-        "name": "Lounas",
-        "items": [
-          "Pinaattiohukaiset, perunasose"
-        ]
-      },
-      {
-        "name": "Lisäkkeet",
-        "items": [
-          "Vihersalaatti, puolukkahillo"
-        ]
-      }
-    ],
     "2026-10-05": [
       {
         "name": "Lounas",
