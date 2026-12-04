@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T11:11:26Z",
+  "updated": "2026-12-04T04:52:47Z",
   "source": "https://ravintolapalvelut.iss.fi/kastelli/",
   "days": {
     "2026-10-05": [
@@ -857,6 +857,100 @@
         "name": "Lisäkkeet",
         "items": [
           "Jäävuori-kurkku-hernesalaatti"
+        ]
+      }
+    ],
+    "2026-12-07": [
+      {
+        "name": "Lounas",
+        "items": [
+          "Broilerkebabkastike, riisi"
+        ]
+      },
+      {
+        "name": "Kasvislounas",
+        "items": [
+          "Seitankebabkastike"
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          "Kaali-ananasraaste, pepperoniviipaleet"
+        ]
+      }
+    ],
+    "2026-12-08": [
+      {
+        "name": "Lounas",
+        "items": [
+          "Kalakepukat, perunasose"
+        ]
+      },
+      {
+        "name": "Kasvislounas",
+        "items": [
+          "Kasviskepukat"
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          "Punajuurisalaatti, jäävuori-tomaattisalaatti"
+        ]
+      }
+    ],
+    "2026-12-09": [
+      {
+        "name": "Lounas",
+        "items": [
+          "Makkarakeitto"
+        ]
+      },
+      {
+        "name": "Kasvislounas",
+        "items": [
+          "Kasvisnakkikeitto"
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          "Juustoviipaleet, maustekurkku, aurinkokiisseli"
+        ]
+      }
+    ],
+    "2026-12-10": [
+      {
+        "name": "Lounas",
+        "items": [
+          "Kasvisnapit, perunat, kurkku-kermaviilikastike"
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          "Marinoitu papusalaatti, jäävuori-paprikasalaatti"
+        ]
+      }
+    ],
+    "2026-12-11": [
+      {
+        "name": "Lounas",
+        "items": [
+          "Jauheliha-perunasoselaatikko"
+        ]
+      },
+      {
+        "name": "Kasvislounas",
+        "items": [
+          "Kasvis-perunasoselaatikko"
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          "Porkkanaraaste, punakaalisalaatti"
         ]
       }
     ]

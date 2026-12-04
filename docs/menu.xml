@@ -5,11 +5,6 @@
 <link>https://ravintolapalvelut.iss.fi/kastelli/</link>
 <description />
 <item>
-<title>to 19.11.2026</title>
-<description><![CDATA[Lounas:Broilerkeitto<br><br>Kasvislounas:Chili-bataattisosekeitto<br><br>Lisäkkeet:Juusto, maustekurkku, omenalohkot]]></description>
-<guid isPermaLink="false">https://ravintolapalvelut.iss.fi/kastelli/?date=2026-11-19</guid>
-</item>
-<item>
 <title>pe 20.11.2026</title>
 <description><![CDATA[Lounas:Pinaattiohukaiset, perunasose<br><br>Lisäkkeet:Kurkku-raejuustosalaatti, puolukkahillo]]></description>
 <guid isPermaLink="false">https://ravintolapalvelut.iss.fi/kastelli/?date=2026-11-20</guid>
@@ -63,6 +58,31 @@
 <title>pe 4.12.2026</title>
 <description><![CDATA[Lounas:Tomaattinen kasvispastavuoka<br><br>Lisäkkeet:Jäävuori-kurkku-hernesalaatti]]></description>
 <guid isPermaLink="false">https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-04</guid>
+</item>
+<item>
+<title>ma 7.12.2026</title>
+<description><![CDATA[Lounas:Broilerkebabkastike, riisi<br><br>Kasvislounas:Seitankebabkastike<br><br>Lisäkkeet:Kaali-ananasraaste, pepperoniviipaleet]]></description>
+<guid isPermaLink="false">https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-07</guid>
+</item>
+<item>
+<title>ti 8.12.2026</title>
+<description><![CDATA[Lounas:Kalakepukat, perunasose<br><br>Kasvislounas:Kasviskepukat<br><br>Lisäkkeet:Punajuurisalaatti, jäävuori-tomaattisalaatti]]></description>
+<guid isPermaLink="false">https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-08</guid>
+</item>
+<item>
+<title>ke 9.12.2026</title>
+<description><![CDATA[Lounas:Makkarakeitto<br><br>Kasvislounas:Kasvisnakkikeitto<br><br>Lisäkkeet:Juustoviipaleet, maustekurkku, aurinkokiisseli]]></description>
+<guid isPermaLink="false">https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-09</guid>
+</item>
+<item>
+<title>to 10.12.2026</title>
+<description><![CDATA[Lounas:Kasvisnapit, perunat, kurkku-kermaviilikastike<br><br>Lisäkkeet:Marinoitu papusalaatti, jäävuori-paprikasalaatti]]></description>
+<guid isPermaLink="false">https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-10</guid>
+</item>
+<item>
+<title>pe 11.12.2026</title>
+<description><![CDATA[Lounas:Jauheliha-perunasoselaatikko<br><br>Kasvislounas:Kasvis-perunasoselaatikko<br><br>Lisäkkeet:Porkkanaraaste, punakaalisalaatti]]></description>
+<guid isPermaLink="false">https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-11</guid>
 </item>
 </channel>
 </rss>
