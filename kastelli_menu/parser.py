@@ -27,7 +27,9 @@ SECTION_ALIASES = {"Kasvisruoka": "Kasvislounas"}
 # Emitted by the plugin when the requested week has no menu published yet.
 _NOT_FOUND = 'class="menu_not_found"'
 
-_REGION_START = '<div class="restaurant_menu_container" id="week-menu">'
+# Match on the id alone: ISS adds attributes to this tag now and then
+# (`data-contact-print` appeared in December 2026 and broke an exact match).
+_REGION_START = re.compile(r'<div\b[^>]*\bid="week-menu"[^>]*>')
 _REGION_END = '<div class="die_happy_container">'
 
 _DAY = re.compile(r'<div class="day_menu_container" data-date="(\d{4}-\d{2}-\d{2})"')
@@ -49,9 +51,10 @@ def _menu_region(page: str) -> str:
     Without this bound, `<h3>` elements from the nutrition popup that follows the
     menu (`Ravintoarvot / 100 g`) would be picked up as a section of the last day.
     """
-    start = page.find(_REGION_START)
-    if start == -1:
+    match = _REGION_START.search(page)
+    if match is None:
         return ""
+    start = match.start()
     end = page.find(_REGION_END, start)
     return page[start:] if end == -1 else page[start:end]
 

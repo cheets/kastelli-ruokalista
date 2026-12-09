@@ -1,7 +1,7 @@
 import pathlib
 import unittest
 
-from kastelli_menu.parser import Section, parse_week
+from kastelli_menu.parser import Section, parse_week, week_is_published
 
 FIXTURES = pathlib.Path(__file__).parent / "fixtures"
 
@@ -69,3 +69,19 @@ class ParseWeekTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ContainerAttributesTest(unittest.TestCase):
+    """ISS added `data-contact-print` to the container in December 2026."""
+
+    def test_extra_attributes_on_menu_container(self):
+        page = fixture("week34_full.html").replace(
+            'id="week-menu">', 'id="week-menu" data-contact-print="yes">', 1
+        )
+        self.assertEqual(len(parse_week(page)), 5)
+
+    def test_not_found_notice_seen_with_extra_attributes(self):
+        page = fixture("week35_empty.html").replace(
+            'id="week-menu">', 'id="week-menu" data-contact-print="yes">', 1
+        )
+        self.assertFalse(week_is_published(page))
