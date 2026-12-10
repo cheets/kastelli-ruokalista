@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T17:28:12Z",
+  "updated": "2026-12-10T19:00:16Z",
   "source": "https://ravintolapalvelut.iss.fi/kastelli/",
   "days": {
     "2026-10-12": [
@@ -845,6 +845,100 @@
         "name": "Lisäkkeet",
         "items": [
           "Porkkanaraaste, punakaalisalaatti"
+        ]
+      }
+    ],
+    "2026-12-14": [
+      {
+        "name": "Lounas",
+        "items": [
+          "Nakkikastike, keitetyt perunat"
+        ]
+      },
+      {
+        "name": "Kasvislounas",
+        "items": [
+          "Kasvisnakkikastike"
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          "Jäävuori-porkkana-tomaattisalaatti"
+        ]
+      }
+    ],
+    "2026-12-15": [
+      {
+        "name": "Lounas",
+        "items": [
+          "Ohrapuuro"
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          "Mehukeitto, leikkele, kurkkuviipaleet"
+        ]
+      }
+    ],
+    "2026-12-16": [
+      {
+        "name": "Lounas",
+        "items": [
+          "Texmex-broilerikiusaus"
+        ]
+      },
+      {
+        "name": "Kasvislounas",
+        "items": [
+          "Texmex-papukiusaus"
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          "Kaali-kesäkurpitsa-mandariiniraaste"
+        ]
+      }
+    ],
+    "2026-12-17": [
+      {
+        "name": "Jouluateria",
+        "items": [
+          "Joulukinkku, sinappikastike, perunat, porkkana- ja lanttulaatikko"
+        ]
+      },
+      {
+        "name": "Kasvislounas",
+        "items": [
+          "Kasvispihvit"
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          "Vihersalaatti, rosolli, sienisalaatti, luumurahka"
+        ]
+      }
+    ],
+    "2026-12-18": [
+      {
+        "name": "Lounas",
+        "items": [
+          "Kalanugetit, perunasose, sweet chilimajoneesi"
+        ]
+      },
+      {
+        "name": "Kasvislounas",
+        "items": [
+          "Kasvis-jalapenonugetit"
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          "Tuore salaatti"
         ]
       }
     ]
