@@ -1,27 +1,7 @@
 {
-  "updated": "2026-12-12T19:03:47Z",
+  "updated": "2026-12-13T18:35:53Z",
   "source": "https://ravintolapalvelut.iss.fi/kastelli/",
   "days": {
-    "2026-10-13": [
-      {
-        "name": "Lounas",
-        "items": [
-          "Tortillat, jauheliha-kasvistäyte"
-        ]
-      },
-      {
-        "name": "Kasvislounas",
-        "items": [
-          "Tortillat, kasvis-paputäyte"
-        ]
-      },
-      {
-        "name": "Lisäkkeet",
-        "items": [
-          "Vihersalaatti, salsakastike, kermaviili, pepperoniviipaleet"
-        ]
-      }
-    ],
     "2026-10-14": [
       {
         "name": "Lounas",
