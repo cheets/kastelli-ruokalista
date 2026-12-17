@@ -23,7 +23,8 @@ against live responses on 2026-08-20:
 - Section names observed: `Lounas`, `Kasvisruoka`, `Kasvislounas`, `Lisäkkeet`,
   `Jälkiruoka`. ISS uses `Kasvisruoka` and `Kasvislounas` interchangeably.
 - `div.diets_container` is present but **always empty** for Kastelli, so no diet codes
-  (L/G/M/V) can be extracted even though the page prints a legend for them.
+  (L/G/M/V) can be extracted even though the page prints a legend for them. *(No longer
+  true: see [2026-12-17-diet-markings-design.md](2026-12-17-diet-markings-design.md).)*
 - **Only the current week is published.** Requesting a future week returns
   `<div class="menu_not_found">Ruokalistaa ei löytynyt.</div>`.
 - No prices and no serving times are published.
@@ -92,7 +93,7 @@ week). No network access in the test suite.
 
 ## Deliberate non-goals
 
-- Diet codes: the source does not provide them.
+- Diet codes: the source does not provide them. *(Added 2026-12-17.)*
 - Nutrition data and CO2 values: rendered client-side from a separate popup, out of scope.
 - Honouring `DateMode` per-request: needs a dynamic host. Revisit with a Cloudflare
   Worker only if the app turns out to require it.

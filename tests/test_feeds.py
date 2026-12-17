@@ -1,17 +1,17 @@
 import unittest
 
 from kastelli_menu.feeds import fold_ics_line, render_ics, render_rss
-from kastelli_menu.parser import Section
+from kastelli_menu.parser import Item, Section
 
 MENU = {
     "2026-08-20": [
-        Section("Lounas", ["Lohipastavuoka"]),
-        Section("Kasvislounas", ["Juustoinen pastavuoka"]),
-        Section("Lisäkkeet", ["Jäävuori-kurkku-hernesalaatti, punajuuri"]),
+        Section("Lounas", [Item("Lohipastavuoka")]),
+        Section("Kasvislounas", [Item("Juustoinen pastavuoka")]),
+        Section("Lisäkkeet", [Item("Jäävuori-kurkku-hernesalaatti, punajuuri")]),
     ],
     "2026-08-21": [
-        Section("Lounas", ["Pinaattiohukaiset, perunasose"]),
-        Section("Lisäkkeet", ["Porkkana-raejuustoraaste, puolukkahillo"]),
+        Section("Lounas", [Item("Pinaattiohukaiset, perunasose")]),
+        Section("Lisäkkeet", [Item("Porkkana-raejuustoraaste, puolukkahillo")]),
     ],
 }
 STAMP = "2026-08-20T04:00:00Z"
@@ -38,7 +38,7 @@ class RenderRssTest(unittest.TestCase):
 
     def test_items_within_a_section_are_comma_joined(self):
         xml = render_rss(
-            {"2026-08-20": [Section("Lounas", ["Keitto", "Leipä"])]}, updated=STAMP
+            {"2026-08-20": [Section("Lounas", [Item("Keitto"), Item("Leipä")])]}, updated=STAMP
         )
         self.assertIn("Lounas:Keitto, Leipä", xml)
 
@@ -49,7 +49,7 @@ class RenderRssTest(unittest.TestCase):
         self.assertEqual(self.xml.count('<guid isPermaLink="false">'), 2)
 
     def test_escapes_xml_metacharacters_in_titles(self):
-        xml = render_rss({"2026-08-20": [Section("Lounas", ["Kala & peruna"])]}, updated=STAMP)
+        xml = render_rss({"2026-08-20": [Section("Lounas", [Item("Kala & peruna")])]}, updated=STAMP)
         self.assertIn("Kala & peruna", xml)  # inside CDATA, left raw
         self.assertNotIn("<channel>&", xml)
 
@@ -94,6 +94,34 @@ class RenderIcsTest(unittest.TestCase):
     def test_folds_long_lines_to_75_octets(self):
         for line in self.ics.split("\r\n"):
             self.assertLessEqual(len(line.encode("utf-8")), 75, line)
+
+
+class DietMarkingsTest(unittest.TestCase):
+    def render(self, *items):
+        days = {"2026-12-14": [Section("Lounas", list(items))]}
+        ics = render_ics(days, updated=STAMP).replace("\r\n ", "")
+        return render_rss(days, updated=STAMP), ics
+
+    def test_every_comma_separated_part_is_marked(self):
+        # Perhe.app shows the parts on separate lines; one marking at the end would
+        # look as if it covered the last part only.
+        rss, ics = self.render(Item("Nakkikastike, keitetyt perunat", ("M", "G")))
+        self.assertIn("[Lounas:Nakkikastike (M, G), keitetyt perunat (M, G)]", rss)
+        self.assertIn(
+            "DESCRIPTION:Lounas: Nakkikastike (M\\, G)\\, keitetyt perunat (M\\, G)\r\n", ics
+        )
+
+    def test_calendar_title_has_no_markings(self):
+        _, ics = self.render(Item("Nakkikastike, keitetyt perunat", ("M", "G")))
+        self.assertIn("SUMMARY:Nakkikastike\\, keitetyt perunat\r\n", ics)
+
+    def test_unmarked_dish_is_left_alone(self):
+        rss, _ = self.render(Item("Keitto", ("L",)), Item("Leipä, voi"))
+        self.assertIn("[Lounas:Keitto (L), Leipä, voi]", rss)
+
+    def test_comma_inside_parentheses_does_not_split_a_dish(self):
+        rss, _ = self.render(Item("Herkkupata (nauta, possu), riisi", ("G",)))
+        self.assertIn("[Lounas:Herkkupata (nauta, possu) (G), riisi (G)]", rss)
 
 
 class FoldTest(unittest.TestCase):

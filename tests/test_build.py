@@ -6,7 +6,7 @@ from datetime import date
 from unittest import mock
 
 from kastelli_menu.build import build, feed_window, fetch, monday_of, scrape
-from kastelli_menu.parser import Section
+from kastelli_menu.parser import Item, Section
 
 FIXTURES = pathlib.Path(__file__).parent / "fixtures"
 WEEK34 = (FIXTURES / "week34_full.html").read_text(encoding="utf-8")
@@ -58,8 +58,8 @@ class ScrapeTest(unittest.TestCase):
 class FeedWindowTest(unittest.TestCase):
     def test_drops_days_older_than_two_weeks(self):
         days = {
-            "2026-07-01": [Section("Lounas", ["Vanha"])],
-            "2026-08-17": [Section("Lounas", ["Uusi"])],
+            "2026-07-01": [Section("Lounas", [Item("Vanha")])],
+            "2026-08-17": [Section("Lounas", [Item("Uusi")])],
         }
         self.assertEqual(list(feed_window(days, date(2026, 8, 20))), ["2026-08-17"])
 

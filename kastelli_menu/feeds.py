@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date, datetime, timedelta
 from typing import Iterable, List
 from xml.sax.saxutils import escape
 
-from .parser import Section, Week
+from .parser import Item, Section, Week
 
 SITE_URL = "https://ravintolapalvelut.iss.fi/kastelli/"
 CHANNEL_TITLE = "RSS:Kastelli"
@@ -16,6 +17,9 @@ UID_DOMAIN = "kastelli-ruokalista"
 # Perhe.app renders sections in feed order, so put the main course first rather
 # than following Aromi's alphabetical ordering. Unknown sections sort last.
 SECTION_ORDER = ("Lounas", "Kasvislounas", "Lisäkkeet", "Jälkiruoka")
+
+# A comma between the parts of a dish, as opposed to one inside parentheses.
+_PART_SEPARATOR = re.compile(r", (?![^()]*\))")
 
 WEEKDAYS_FI = ("ma", "ti", "ke", "to", "pe", "la", "su")
 
@@ -40,8 +44,25 @@ def main_course(sections: Iterable[Section]) -> str:
     sections = list(sections)
     for section in sections:
         if section.name == "Lounas" and section.items:
-            return section.items[0]
-    return sections[0].items[0] if sections and sections[0].items else "Kouluruoka"
+            return section.items[0].name
+    return sections[0].items[0].name if sections and sections[0].items else "Kouluruoka"
+
+
+def item_text(item: Item) -> str:
+    """`Nakkikastike (M, G), perunat (M, G)` — Aromi's notation for diet codes.
+
+    ISS marks the whole dish, but Perhe.app shows its comma-separated parts on separate
+    lines, so a single marking at the end would seem to cover the last part only. The
+    codes all mean "free of", so what holds for the dish holds for every part.
+    """
+    if not item.diets:
+        return item.name
+    marking = f" ({', '.join(item.diets)})"
+    return ", ".join(part + marking for part in _PART_SEPARATOR.split(item.name))
+
+
+def items_text(section: Section) -> str:
+    return ", ".join(item_text(item) for item in section.items)
 
 
 # --------------------------------------------------------------------------- RSS
@@ -56,7 +77,7 @@ def _rss_description(sections: Iterable[Section]) -> str:
     # "Section:item, item" groups joined by <br><br>, no space after the colon.
     # Perhe.app splits on exactly these separators.
     return "<br><br>".join(
-        f"{section.name}:{', '.join(section.items)}" for section in sections
+        f"{section.name}:{items_text(section)}" for section in sections
     )
 
 
@@ -141,7 +162,7 @@ def render_ics(days: Week, updated: str) -> str:
         sections = ordered_sections(days[iso])
         start = date.fromisoformat(iso)
         body = "\n".join(
-            f"{section.name}: {', '.join(section.items)}" for section in sections
+            f"{section.name}: {items_text(section)}" for section in sections
         )
         lines += [
             "BEGIN:VEVENT",

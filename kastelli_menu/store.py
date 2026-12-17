@@ -9,23 +9,38 @@ from __future__ import annotations
 import json
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Optional, Tuple
+from typing import Optional, Tuple, Union
 
-from .parser import Section, Week
+from .parser import Item, Section, Week
 
 RETENTION_DAYS = 60
 
 
+def _item_to_json(item: Item) -> Union[str, dict]:
+    # A dish without diet codes stays a plain string, as all were before December 2026.
+    return {"name": item.name, "diets": list(item.diets)} if item.diets else item.name
+
+
+def _item_from_json(raw: Union[str, dict]) -> Item:
+    return Item(raw) if isinstance(raw, str) else Item(raw["name"], tuple(raw["diets"]))
+
+
 def _to_json(days: Week) -> dict:
     return {
-        iso: [{"name": section.name, "items": list(section.items)} for section in sections]
+        iso: [
+            {"name": section.name, "items": [_item_to_json(item) for item in section.items]}
+            for section in sections
+        ]
         for iso, sections in sorted(days.items())
     }
 
 
 def _from_json(raw: dict) -> Week:
     return {
-        iso: [Section(entry["name"], list(entry["items"])) for entry in sections]
+        iso: [
+            Section(entry["name"], [_item_from_json(item) for item in entry["items"]])
+            for entry in sections
+        ]
         for iso, sections in raw.items()
     }
 

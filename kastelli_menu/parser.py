@@ -8,14 +8,21 @@ from __future__ import annotations
 
 import html
 import re
-from typing import Dict, List, NamedTuple
+from typing import Dict, List, NamedTuple, Tuple
+
+
+class Item(NamedTuple):
+    """One dish and the diet codes ISS marks it with, e.g. ("M", "G")."""
+
+    name: str
+    diets: Tuple[str, ...] = ()
 
 
 class Section(NamedTuple):
     """One meal section of a day, e.g. Lounas with its dishes."""
 
     name: str
-    items: List[str]
+    items: List[Item]
 
 
 Week = Dict[str, List[Section]]
@@ -35,7 +42,8 @@ _REGION_END = '<div class="die_happy_container">'
 _DAY = re.compile(r'<div class="day_menu_container" data-date="(\d{4}-\d{2}-\d{2})"')
 _ENTRY = re.compile(
     r'<div class="name_price_container">\s*<h3>(?P<section>.*?)</h3>'
-    r'|<span class="menu_item_name">(?P<item>.*?)</span>',
+    r'|<span class="menu_item_name">(?P<item>.*?)</span>'
+    r'|<div class="diet diet_(?P<diet>\w+)"',
     re.S,
 )
 _TAGS = re.compile(r"<[^>]+>")
@@ -67,16 +75,25 @@ def week_is_published(page: str) -> bool:
 def parse_day(chunk: str) -> List[Section]:
     """Extract the sections of a single `day_menu_container` fragment."""
     sections: List[Section] = []
+    # Whether a marking found now belongs to the last dish. False after a header or a
+    # nameless dish, so that its codes cannot end up on the dish before it.
+    open_item = False
     for match in _ENTRY.finditer(chunk):
-        if match.group("section") is not None:
+        if match.group("diet") is not None:
+            if open_item:
+                items = sections[-1].items
+                items[-1] = items[-1]._replace(diets=items[-1].diets + (match.group("diet"),))
+        elif match.group("section") is not None:
+            open_item = False
             name = _clean(match.group("section"))
             if not name:
                 continue
             sections.append(Section(SECTION_ALIASES.get(name, name), []))
         else:
             item = _clean(match.group("item"))
-            if item and sections:
-                sections[-1].items.append(item)
+            open_item = bool(item and sections)
+            if open_item:
+                sections[-1].items.append(Item(item))
     return [section for section in sections if section.items]
 
 

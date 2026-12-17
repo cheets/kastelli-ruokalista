@@ -18,7 +18,7 @@ Lisää RSS-osoite Perhe.appiin samaan tapaan kuin Aromi-syöte.
 
 | Tiedosto | Vastuu |
 | --- | --- |
-| `kastelli_menu/parser.py` | Poimii päivät, ateriaosiot ja ruokalajit ISS:n sivulta |
+| `kastelli_menu/parser.py` | Poimii päivät, ateriaosiot, ruokalajit ja dieettimerkinnät ISS:n sivulta |
 | `kastelli_menu/store.py` | Ylläpitää `data/menus.json`-arkistoa |
 | `kastelli_menu/feeds.py` | Muodostaa `docs/menu.xml` ja `docs/menu.ics` |
 | `kastelli_menu/build.py` | Ajaa koko ketjun |
@@ -28,9 +28,18 @@ arkistoon, jolloin syötteessä on myös menneet päivät eikä yksittäinen ep�
 tyhjennä syötettä. Arkistosta säilytetään 60 päivää, syötteisiin poimitaan 14 päivää
 taaksepäin ja kaikki tuleva.
 
-Lähde ei julkaise ruoka-aikoja (jokaisella luokalla on oma vuoro) eikä
-dieettimerkintöjä (`diets_container` on Kastellin osalta aina tyhjä), joten niitä ei ole
+Lähde ei julkaise ruoka-aikoja (jokaisella luokalla on oma vuoro), joten niitä ei ole
 syötteissäkään.
+
+### Dieettimerkinnät
+
+Syötteissä ovat ISS:n omat merkinnät: L = laktoositon, M = maidoton, G = gluteeniton,
+V = vegaaninen. ISS merkitsee ruokalajin kokonaisuutena, mutta Perhe.app näyttää sen
+pilkuin erotetut osat omilla riveillään. Siksi merkintä toistetaan jokaisessa osassa:
+`Nakkikastike (M, G), keitetyt perunat (M, G)`.
+
+ISS ei yleensä merkitse lisäkkeitä. Puuttuva merkintä ei siis tarkoita, että ruoka
+sisältää laktoosia, maitoa tai gluteenia. Tarkista erityisruokavaliot aina ravintolasta.
 
 ## Käyttöönotto
 

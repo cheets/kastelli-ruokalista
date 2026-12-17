@@ -1,7 +1,7 @@
 import pathlib
 import unittest
 
-from kastelli_menu.parser import Section, parse_week, week_is_published
+from kastelli_menu.parser import Item, Section, parse_day, parse_week, week_is_published
 
 FIXTURES = pathlib.Path(__file__).parent / "fixtures"
 
@@ -30,9 +30,9 @@ class ParseWeekTest(unittest.TestCase):
         self.assertEqual(
             self.week["2026-08-20"],
             [
-                Section("Lounas", ["Lohipastavuoka"]),
-                Section("Kasvislounas", ["Juustoinen pastavuoka"]),
-                Section("Lisäkkeet", ["Jäävuori-kurkku-hernesalaatti, punajuuri"]),
+                Section("Lounas", [Item("Lohipastavuoka")]),
+                Section("Kasvislounas", [Item("Juustoinen pastavuoka")]),
+                Section("Lisäkkeet", [Item("Jäävuori-kurkku-hernesalaatti, punajuuri")]),
             ],
         )
 
@@ -105,9 +105,9 @@ class NumberedContainerIdTest(unittest.TestCase):
         self.assertEqual(
             week["2026-12-18"],
             [
-                Section("Lounas", ["Kalanugetit, perunasose, sweet chilimajoneesi"]),
-                Section("Kasvislounas", ["Kasvis-jalapenonugetit"]),
-                Section("Lisäkkeet", ["Tuore salaatti"]),
+                Section("Lounas", [Item("Kalanugetit, perunasose, sweet chilimajoneesi", ("L", "G"))]),
+                Section("Kasvislounas", [Item("Kasvis-jalapenonugetit", ("M", "G"))]),
+                Section("Lisäkkeet", [Item("Tuore salaatti")]),
             ],
         )
 
@@ -115,3 +115,30 @@ class NumberedContainerIdTest(unittest.TestCase):
         page = fixture("week52_empty.html")
         self.assertEqual(parse_week(page), {})
         self.assertFalse(week_is_published(page))
+
+
+class DietTest(unittest.TestCase):
+    HEADER = '<div class="name_price_container"> <h3>Lounas</h3></div>'
+
+    @staticmethod
+    def dish(name, *codes):
+        return f'<span class="menu_item_name">{name}</span>' + "".join(
+            f'<div class="diet diet_{code}" title="x"></div>' for code in codes
+        )
+
+    def test_diets_attach_to_their_own_dish(self):
+        page = self.HEADER + self.dish("Keitto", "L", "G") + self.dish("Leipä") + self.dish("Puuro", "V")
+        self.assertEqual(
+            parse_day(page),
+            [Section("Lounas", [Item("Keitto", ("L", "G")), Item("Leipä"), Item("Puuro", ("V",))])],
+        )
+
+    def test_diets_of_a_nameless_dish_never_mark_the_previous_one(self):
+        page = self.HEADER + self.dish("Leipä") + self.dish("", "G")
+        self.assertEqual(parse_day(page), [Section("Lounas", [Item("Leipä")])])
+
+    def test_side_dishes_are_unmarked(self):
+        week = parse_week(fixture("week51_full.html"))
+        sides = [s for day in week.values() for s in day if s.name == "Lisäkkeet"]
+        self.assertEqual(len(sides), 5)
+        self.assertTrue(all(item.diets == () for s in sides for item in s.items))
