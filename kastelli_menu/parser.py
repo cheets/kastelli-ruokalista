@@ -27,9 +27,9 @@ SECTION_ALIASES = {"Kasvisruoka": "Kasvislounas"}
 # Emitted by the plugin when the requested week has no menu published yet.
 _NOT_FOUND = 'class="menu_not_found"'
 
-# Match on the id alone: ISS adds attributes to this tag now and then
-# (`data-contact-print` appeared in December 2026 and broke an exact match).
-_REGION_START = re.compile(r'<div\b[^>]*\bid="week-menu"[^>]*>')
+# Match on the id prefix alone: ISS changes this tag now and then. In December 2026
+# it gained `data-contact-print`, and a week later the id became `week-menu-71`.
+_REGION_START = re.compile(r'<div\b[^>]*\bid="week-menu[^"]*"[^>]*>')
 _REGION_END = '<div class="die_happy_container">'
 
 _DAY = re.compile(r'<div class="day_menu_container" data-date="(\d{4}-\d{2}-\d{2})"')

@@ -85,3 +85,33 @@ class ContainerAttributesTest(unittest.TestCase):
             'id="week-menu">', 'id="week-menu" data-contact-print="yes">', 1
         )
         self.assertFalse(week_is_published(page))
+
+
+class NumberedContainerIdTest(unittest.TestCase):
+    """ISS suffixed the container id with the restaurant number in December 2026."""
+
+    def test_full_week(self):
+        week = parse_week(fixture("week51_full.html"))
+        self.assertEqual(
+            sorted(week),
+            [
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+            ],
+        )
+        self.assertEqual(
+            week["2026-12-18"],
+            [
+                Section("Lounas", ["Kalanugetit, perunasose, sweet chilimajoneesi"]),
+                Section("Kasvislounas", ["Kasvis-jalapenonugetit"]),
+                Section("Lisäkkeet", ["Tuore salaatti"]),
+            ],
+        )
+
+    def test_not_found_notice(self):
+        page = fixture("week52_empty.html")
+        self.assertEqual(parse_week(page), {})
+        self.assertFalse(week_is_published(page))
