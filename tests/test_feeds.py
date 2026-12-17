@@ -124,6 +124,40 @@ class DietMarkingsTest(unittest.TestCase):
         self.assertIn("[Lounas:Herkkupata (nauta, possu) (G), riisi (G)]", rss)
 
 
+class ThemedLunchTest(unittest.TestCase):
+    """On special days ISS renames the main course; these are all real section names."""
+
+    NAMES = (
+        "Jouluateria",
+        "Itsenäisyyspäivän lounas",
+        "Halloween - Lounas",
+        "Lounas Päiväkodin toiveruoka",
+        "Lounas, ADVENTTIPUURO",
+    )
+
+    def day(self, name):
+        return {
+            "2026-12-17": [
+                Section(name, [Item("Joulukinkku")]),
+                Section("Kasvislounas", [Item("Kasvispihvit")]),
+                Section("Lisäkkeet", [Item("Rosolli")]),
+            ]
+        }
+
+    def test_is_the_calendar_title(self):
+        for name in self.NAMES:
+            with self.subTest(name):
+                self.assertIn("SUMMARY:Joulukinkku\r\n", render_ics(self.day(name), updated=STAMP))
+
+    def test_comes_first_in_the_rss_under_its_own_name(self):
+        for name in self.NAMES:
+            with self.subTest(name):
+                self.assertIn(
+                    f"[{name}:Joulukinkku<br><br>Kasvislounas:Kasvispihvit<br><br>Lisäkkeet:Rosolli]",
+                    render_rss(self.day(name), updated=STAMP),
+                )
+
+
 class FoldTest(unittest.TestCase):
     def test_short_line_is_untouched(self):
         self.assertEqual(fold_ics_line("SUMMARY:Kala"), "SUMMARY:Kala")

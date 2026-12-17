@@ -15,7 +15,8 @@ CALENDAR_NAME = "Kastellin koulu – kouluruoka"
 UID_DOMAIN = "kastelli-ruokalista"
 
 # Perhe.app renders sections in feed order, so put the main course first rather
-# than following Aromi's alphabetical ordering. Unknown sections sort last.
+# than following Aromi's alphabetical ordering. An unknown section ranks with Lounas:
+# on special days ISS renames the main course ("Jouluateria", "Halloween - Lounas").
 SECTION_ORDER = ("Lounas", "Kasvislounas", "Lisäkkeet", "Jälkiruoka")
 
 # A comma between the parts of a dish, as opposed to one inside parentheses.
@@ -35,7 +36,7 @@ def ordered_sections(sections: Iterable[Section]) -> List[Section]:
         try:
             return (SECTION_ORDER.index(section.name), index)
         except ValueError:
-            return (len(SECTION_ORDER), index)
+            return (SECTION_ORDER.index("Lounas"), index)
 
     return [section for _, section in sorted(enumerate(sections), key=key)]
 

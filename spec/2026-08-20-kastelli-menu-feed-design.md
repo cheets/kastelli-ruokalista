@@ -79,7 +79,8 @@ would be wrong. The feed window is the last 14 days plus everything in the futur
 `Kasvisruoka` is normalized to `Kasvislounas` so the app matches its known Aromi section
 name and ISS's own day-to-day inconsistency disappears. Section order in output is
 `Lounas`, `Kasvislounas`, `Lisäkkeet`, `Jälkiruoka` — logical rather than Aromi's
-alphabetical order.
+alphabetical order. An unknown section ranks with `Lounas`: on special days ISS renames
+the main course (`Jouluateria`, `Halloween - Lounas`), and it keeps that name in the feed.
 
 **Build** (`kastelli_menu/build.py`) — fetches the current and next week (next week is
 usually empty but costs one request and picks up early publication), merges, writes.
