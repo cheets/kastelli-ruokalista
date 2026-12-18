@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T14:57:28Z",
+  "updated": "2026-12-18T09:33:39Z",
   "source": "https://ravintolapalvelut.iss.fi/kastelli/",
   "days": {
     "2026-10-19": [
@@ -752,13 +752,25 @@
       {
         "name": "Lounas",
         "items": [
-          "Nakkikastike, keitetyt perunat"
+          {
+            "name": "Nakkikastike, keitetyt perunat",
+            "diets": [
+              "M",
+              "G"
+            ]
+          }
         ]
       },
       {
         "name": "Kasvislounas",
         "items": [
-          "Kasvisnakkikastike"
+          {
+            "name": "Kasvisnakkikastike",
+            "diets": [
+              "M",
+              "G"
+            ]
+          }
         ]
       },
       {
@@ -772,7 +784,12 @@
       {
         "name": "Lounas",
         "items": [
-          "Ohrapuuro"
+          {
+            "name": "Ohrapuuro",
+            "diets": [
+              "L"
+            ]
+          }
         ]
       },
       {
@@ -786,13 +803,25 @@
       {
         "name": "Lounas",
         "items": [
-          "Texmex-broilerikiusaus"
+          {
+            "name": "Texmex-broilerikiusaus",
+            "diets": [
+              "L",
+              "G"
+            ]
+          }
         ]
       },
       {
         "name": "Kasvislounas",
         "items": [
-          "Texmex-papukiusaus"
+          {
+            "name": "Texmex-papukiusaus",
+            "diets": [
+              "L",
+              "G"
+            ]
+          }
         ]
       },
       {
@@ -806,13 +835,25 @@
       {
         "name": "Jouluateria",
         "items": [
-          "Joulukinkku, sinappikastike, perunat, porkkana- ja lanttulaatikko"
+          {
+            "name": "Joulukinkku, sinappikastike, perunat, porkkana- ja lanttulaatikko",
+            "diets": [
+              "L",
+              "G"
+            ]
+          }
         ]
       },
       {
         "name": "Kasvislounas",
         "items": [
-          "Kasvispihvit"
+          {
+            "name": "Kasvispihvit",
+            "diets": [
+              "M",
+              "G"
+            ]
+          }
         ]
       },
       {
@@ -826,13 +867,25 @@
       {
         "name": "Lounas",
         "items": [
-          "Kalanugetit, perunasose, sweet chilimajoneesi"
+          {
+            "name": "Kalanugetit, perunasose, sweet chilimajoneesi",
+            "diets": [
+              "L",
+              "G"
+            ]
+          }
         ]
       },
       {
         "name": "Kasvislounas",
         "items": [
-          "Kasvis-jalapenonugetit"
+          {
+            "name": "Kasvis-jalapenonugetit",
+            "diets": [
+              "M",
+              "G"
+            ]
+          }
         ]
       },
       {

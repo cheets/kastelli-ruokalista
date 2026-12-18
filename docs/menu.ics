@@ -6,20 +6,8 @@ METHOD:PUBLISH
 X-WR-CALNAME:Kastellin koulu – kouluruoka
 X-WR-TIMEZONE:Europe/Helsinki
 BEGIN:VEVENT
-UID:2026-12-03@kastelli-ruokalista
-DTSTAMP:20261216T145728Z
-DTSTART;VALUE=DATE:20261203
-DTEND;VALUE=DATE:20261204
-SUMMARY:Kasvispaistos
-DESCRIPTION:Kasvislounas: Kasvispaistos\nLisäkkeet: Lämmin kasvislisäke\
- , vihersalaatti\, mustikkakiisseli\nItsenäisyyspäivän lounas: Palapaist
- i\, keitetyt perunat
-URL:https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-03
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-04@kastelli-ruokalista
-DTSTAMP:20261216T145728Z
+DTSTAMP:20261218T093339Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:Tomaattinen kasvispastavuoka
@@ -30,7 +18,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-07@kastelli-ruokalista
-DTSTAMP:20261216T145728Z
+DTSTAMP:20261218T093339Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Broilerkebabkastike\, riisi
@@ -41,7 +29,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-08@kastelli-ruokalista
-DTSTAMP:20261216T145728Z
+DTSTAMP:20261218T093339Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Kalakepukat\, perunasose
@@ -52,7 +40,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-09@kastelli-ruokalista
-DTSTAMP:20261216T145728Z
+DTSTAMP:20261218T093339Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Makkarakeitto
@@ -63,7 +51,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-10@kastelli-ruokalista
-DTSTAMP:20261216T145728Z
+DTSTAMP:20261218T093339Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Kasvisnapit\, perunat\, kurkku-kermaviilikastike
@@ -74,7 +62,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-11@kastelli-ruokalista
-DTSTAMP:20261216T145728Z
+DTSTAMP:20261218T093339Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Jauheliha-perunasoselaatikko
@@ -85,57 +73,61 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-14@kastelli-ruokalista
-DTSTAMP:20261216T145728Z
+DTSTAMP:20261218T093339Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Nakkikastike\, keitetyt perunat
-DESCRIPTION:Lounas: Nakkikastike\, keitetyt perunat\nKasvislounas: Kasvisna
- kkikastike\nLisäkkeet: Jäävuori-porkkana-tomaattisalaatti
+DESCRIPTION:Lounas: Nakkikastike (M\, G)\, keitetyt perunat (M\, G)\nKasvis
+ lounas: Kasvisnakkikastike (M\, G)\nLisäkkeet: Jäävuori-porkkana-tomaat
+ tisalaatti
 URL:https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-14
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-15@kastelli-ruokalista
-DTSTAMP:20261216T145728Z
+DTSTAMP:20261218T093339Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Ohrapuuro
-DESCRIPTION:Lounas: Ohrapuuro\nLisäkkeet: Mehukeitto\, leikkele\, kurkkuvi
- ipaleet
+DESCRIPTION:Lounas: Ohrapuuro (L)\nLisäkkeet: Mehukeitto\, leikkele\, kurk
+ kuviipaleet
 URL:https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-15
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-16@kastelli-ruokalista
-DTSTAMP:20261216T145728Z
+DTSTAMP:20261218T093339Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Texmex-broilerikiusaus
-DESCRIPTION:Lounas: Texmex-broilerikiusaus\nKasvislounas: Texmex-papukiusau
- s\nLisäkkeet: Kaali-kesäkurpitsa-mandariiniraaste
+DESCRIPTION:Lounas: Texmex-broilerikiusaus (L\, G)\nKasvislounas: Texmex-pa
+ pukiusaus (L\, G)\nLisäkkeet: Kaali-kesäkurpitsa-mandariiniraaste
 URL:https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-16
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-17@kastelli-ruokalista
-DTSTAMP:20261216T145728Z
+DTSTAMP:20261218T093339Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
-SUMMARY:Kasvispihvit
-DESCRIPTION:Kasvislounas: Kasvispihvit\nLisäkkeet: Vihersalaatti\, rosolli
- \, sienisalaatti\, luumurahka\nJouluateria: Joulukinkku\, sinappikastike\,
-  perunat\, porkkana- ja lanttulaatikko
+SUMMARY:Joulukinkku\, sinappikastike\, perunat\, porkkana- ja lanttulaatikk
+ o
+DESCRIPTION:Jouluateria: Joulukinkku (L\, G)\, sinappikastike (L\, G)\, per
+ unat (L\, G)\, porkkana- ja lanttulaatikko (L\, G)\nKasvislounas: Kasvispi
+ hvit (M\, G)\nLisäkkeet: Vihersalaatti\, rosolli\, sienisalaatti\, luumur
+ ahka
 URL:https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-17
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-18@kastelli-ruokalista
-DTSTAMP:20261216T145728Z
+DTSTAMP:20261218T093339Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Kalanugetit\, perunasose\, sweet chilimajoneesi
-DESCRIPTION:Lounas: Kalanugetit\, perunasose\, sweet chilimajoneesi\nKasvis
- lounas: Kasvis-jalapenonugetit\nLisäkkeet: Tuore salaatti
+DESCRIPTION:Lounas: Kalanugetit (L\, G)\, perunasose (L\, G)\, sweet chilim
+ ajoneesi (L\, G)\nKasvislounas: Kasvis-jalapenonugetit (M\, G)\nLisäkkeet
+ : Tuore salaatti
 URL:https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-18
 TRANSP:TRANSPARENT
 END:VEVENT
