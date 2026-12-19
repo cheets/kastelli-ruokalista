@@ -1,21 +1,7 @@
 {
-  "updated": "2026-12-18T09:33:39Z",
+  "updated": "2026-12-19T09:43:36Z",
   "source": "https://ravintolapalvelut.iss.fi/kastelli/",
   "days": {
-    "2026-10-19": [
-      {
-        "name": "Lounas",
-        "items": [
-          "Jauheliha-makaronilaatikko"
-        ]
-      },
-      {
-        "name": "Lisäkkeet",
-        "items": [
-          "Raastesalaatti, ketsuppi"
-        ]
-      }
-    ],
     "2026-10-20": [
       {
         "name": "Lounas",
@@ -892,6 +878,63 @@
         "name": "Lisäkkeet",
         "items": [
           "Tuore salaatti"
+        ]
+      }
+    ],
+    "2026-12-21": [
+      {
+        "name": "Lounas",
+        "items": [
+          {
+            "name": "Jauhelihabolognesekastike, makaroni",
+            "diets": [
+              "M"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Kasvislounas",
+        "items": [
+          {
+            "name": "Kasvisbolognese",
+            "diets": [
+              "M",
+              "G"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          {
+            "name": "Vihersalaatti",
+            "diets": [
+              "M",
+              "G"
+            ]
+          }
+        ]
+      }
+    ],
+    "2026-12-22": [
+      {
+        "name": "Lounas",
+        "items": [
+          {
+            "name": "Riisipuuro",
+            "diets": [
+              "L",
+              "G"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          "Kaneli-sokeri"
         ]
       }
     ]

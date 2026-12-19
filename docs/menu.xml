@@ -5,11 +5,6 @@
 <link>https://ravintolapalvelut.iss.fi/kastelli/</link>
 <description />
 <item>
-<title>pe 4.12.2026</title>
-<description><![CDATA[Lounas:Tomaattinen kasvispastavuoka<br><br>Lisäkkeet:Jäävuori-kurkku-hernesalaatti]]></description>
-<guid isPermaLink="false">https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-04</guid>
-</item>
-<item>
 <title>ma 7.12.2026</title>
 <description><![CDATA[Lounas:Broilerkebabkastike, riisi<br><br>Kasvislounas:Seitankebabkastike<br><br>Lisäkkeet:Kaali-ananasraaste, pepperoniviipaleet]]></description>
 <guid isPermaLink="false">https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-07</guid>
@@ -58,6 +53,16 @@
 <title>pe 18.12.2026</title>
 <description><![CDATA[Lounas:Kalanugetit (L, G), perunasose (L, G), sweet chilimajoneesi (L, G)<br><br>Kasvislounas:Kasvis-jalapenonugetit (M, G)<br><br>Lisäkkeet:Tuore salaatti]]></description>
 <guid isPermaLink="false">https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-18</guid>
+</item>
+<item>
+<title>ma 21.12.2026</title>
+<description><![CDATA[Lounas:Jauhelihabolognesekastike (M), makaroni (M)<br><br>Kasvislounas:Kasvisbolognese (M, G)<br><br>Lisäkkeet:Vihersalaatti (M, G)]]></description>
+<guid isPermaLink="false">https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-21</guid>
+</item>
+<item>
+<title>ti 22.12.2026</title>
+<description><![CDATA[Lounas:Riisipuuro (L, G)<br><br>Lisäkkeet:Kaneli-sokeri]]></description>
+<guid isPermaLink="false">https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-22</guid>
 </item>
 </channel>
 </rss>
