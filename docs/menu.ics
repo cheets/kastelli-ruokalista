@@ -6,17 +6,6 @@ METHOD:PUBLISH
 X-WR-CALNAME:Kastellin koulu – kouluruoka
 X-WR-TIMEZONE:Europe/Helsinki
 BEGIN:VEVENT
-UID:2026-12-09@kastelli-ruokalista
-DTSTAMP:20261223T110139Z
-DTSTART;VALUE=DATE:20261209
-DTEND;VALUE=DATE:20261210
-SUMMARY:Makkarakeitto
-DESCRIPTION:Lounas: Makkarakeitto\nKasvislounas: Kasvisnakkikeitto\nLisäkk
- eet: Juustoviipaleet\, maustekurkku\, aurinkokiisseli
-URL:https://ravintolapalvelut.iss.fi/kastelli/?date=2026-12-09
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-10@kastelli-ruokalista
 DTSTAMP:20261223T110139Z
 DTSTART;VALUE=DATE:20261210
