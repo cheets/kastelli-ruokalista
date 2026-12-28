@@ -1,21 +1,7 @@
 {
-  "updated": "2026-12-27T10:47:55Z",
+  "updated": "2026-12-28T12:37:21Z",
   "source": "https://ravintolapalvelut.iss.fi/kastelli/",
   "days": {
-    "2026-10-28": [
-      {
-        "name": "Lounas",
-        "items": [
-          "Tomaattinen kasvispastavuoka"
-        ]
-      },
-      {
-        "name": "Lisäkkeet",
-        "items": [
-          "Porkkana-mandariiniraaste, jäävuorisalaatti"
-        ]
-      }
-    ],
     "2026-10-29": [
       {
         "name": "Lounas",
@@ -839,6 +825,70 @@
         "name": "Lisäkkeet",
         "items": [
           "Kaneli-sokeri"
+        ]
+      }
+    ],
+    "2027-01-07": [
+      {
+        "name": "Lounas",
+        "items": [
+          {
+            "name": "Hedelmäinen curry-broilerikastike, riisi",
+            "diets": [
+              "M",
+              "G"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Kasvislounas",
+        "items": [
+          {
+            "name": "Hedelmäinen curry-tofukastike",
+            "diets": [
+              "M",
+              "G"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          "Jäävuori-kurkku-porkkanasalaatti"
+        ]
+      }
+    ],
+    "2027-01-08": [
+      {
+        "name": "Lounas",
+        "items": [
+          {
+            "name": "Uunimakkara, perunasose",
+            "diets": [
+              "L",
+              "G"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Kasvislounas",
+        "items": [
+          {
+            "name": "Soijamakkara",
+            "diets": [
+              "M",
+              "G"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Lisäkkeet",
+        "items": [
+          "Jäävuori-tomaattisalaatti, kurkkusalaatti"
         ]
       }
     ]
